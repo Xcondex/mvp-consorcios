@@ -12,6 +12,8 @@ import {
   BarChart3,
   Users,
   Star,
+  Phone,
+  FileText,
 } from 'lucide-react';
 
 const stats = [
@@ -29,6 +31,7 @@ const features = [
       'Ofereça sua tecnologia para corretoras. Cada parceira tem seu próprio link e painel personalizado, mas todo o estoque é centralizado na sua base de dados.',
     color: 'text-blue-600',
     bg: 'bg-blue-50',
+    href: '/parceiro',
   },
   {
     icon: ShieldCheck,
@@ -37,6 +40,7 @@ const features = [
       'O dinheiro do comprador fica bloqueado na nossa conta de escrow e só é liberado ao vendedor após a validação da documentação. Monetize o medo gerado pelo STJ.',
     color: 'text-green-600',
     bg: 'bg-green-50',
+    href: '/admin/escrow',
   },
   {
     icon: BarChart3,
@@ -45,14 +49,16 @@ const features = [
       'Algoritmo que filtra automaticamente as cotas com maiores descontos da rede, criando o fluxo de originação para estruturar seu Fundo de Investimento em Direitos Creditórios.',
     color: 'text-purple-600',
     bg: 'bg-purple-50',
+    href: '/admin/radar',
   },
   {
     icon: Lock,
     title: 'Crédito com Garantia Fiduciária',
     description:
-      'Transforme cotas em liquidez imediata. Ofereça até 40% do valor pago como crédito com alienação fiduciária. Ganhe no juros ou execute a garantia.',
+      'Transforme cotas em liquidez imediata. Ofereça até 40% do valor pago como crédito com alienação fiduciária. Ganhe nos juros ou execute a garantia.',
     color: 'text-orange-600',
     bg: 'bg-orange-50',
+    href: '/credito-consorcio',
   },
   {
     icon: Zap,
@@ -61,6 +67,7 @@ const features = [
       'E-commerce de cotas de baixo ticket (eletrônicos, serviços, estética). Aprovação em 3 cliques, pagamento via PIX, taxa fixa de processamento.',
     color: 'text-yellow-600',
     bg: 'bg-yellow-50',
+    href: '/consorcio-elite',
   },
   {
     icon: TrendingUp,
@@ -69,6 +76,7 @@ const features = [
       'Visão 360° de toda a rede. Revenue combinado, pipeline de escrow, oportunidades FIDC e leads de crédito. Tudo em um único painel de controle.',
     color: 'text-red-600',
     bg: 'bg-red-50',
+    href: '/admin',
   },
 ];
 
@@ -126,18 +134,19 @@ export default function HomePage() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 bg-blue-900 rounded-lg flex items-center justify-center">
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-black text-gray-900">
-              Consórcio<span className="text-blue-600">PRO</span>
+              COTA <span className="text-blue-600">SEGURA</span>
             </span>
-          </div>
+          </Link>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
             <a href="#features" className="hover:text-gray-900 transition-colors">Funcionalidades</a>
             <a href="#plans" className="hover:text-gray-900 transition-colors">Planos</a>
             <a href="#how-it-works" className="hover:text-gray-900 transition-colors">Como Funciona</a>
+            <Link href="/captura" className="hover:text-gray-900 transition-colors">Vender Cotas</Link>
           </div>
           <div className="flex items-center gap-3">
             <Link
@@ -147,7 +156,7 @@ export default function HomePage() {
               Entrar
             </Link>
             <Link
-              href="/broker/dashboard"
+              href="/parceiro"
               className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
             >
               Ser Parceiro
@@ -178,15 +187,22 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href="/broker/dashboard"
+                href="/parceiro"
                 className="bg-white text-blue-900 font-black text-lg px-8 py-4 rounded-2xl hover:bg-blue-50 transition-all shadow-xl flex items-center gap-2 justify-center"
               >
-                Acessar Plataforma
+                Seja Parceiro
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
+                href="/captura"
+                className="border-2 border-blue-400/50 text-white font-bold text-lg px-8 py-4 rounded-2xl hover:bg-white/10 transition-all flex items-center gap-2 justify-center"
+              >
+                <FileText className="w-5 h-5" />
+                Enviar Cota Cancelada
+              </Link>
+              <Link
                 href="/credito-consorcio"
-                className="border border-blue-400/50 text-white font-bold text-lg px-8 py-4 rounded-2xl hover:bg-white/10 transition-all flex items-center gap-2 justify-center"
+                className="border border-white/30 text-white font-bold text-lg px-8 py-4 rounded-2xl hover:bg-white/10 transition-all flex items-center gap-2 justify-center"
               >
                 Usar Cota como Garantia
               </Link>
@@ -221,16 +237,22 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature) => (
-              <div
+              <Link
                 key={feature.title}
-                className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                href={feature.href}
+                className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:border-gray-200 transition-all group"
               >
                 <div className={`w-12 h-12 ${feature.bg} rounded-xl flex items-center justify-center mb-5`}>
                   <feature.icon className={`w-6 h-6 ${feature.color}`} />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{feature.title}</h3>
+                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">
+                  {feature.title}
+                </h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{feature.description}</p>
-              </div>
+                <div className="mt-4 flex items-center gap-1 text-blue-600 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                  Acessar <ArrowRight className="w-4 h-4" />
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -245,55 +267,64 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Broker flow */}
-            <div className="relative">
-              <div className="bg-blue-900 text-white rounded-2xl p-8">
+            <Link href="/parceiro" className="group">
+              <div className="bg-blue-900 text-white rounded-2xl p-8 h-full hover:bg-blue-800 transition-colors">
                 <div className="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center mb-4">
                   <Building2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold mb-4">A Corretora (B2B)</h3>
                 <ol className="space-y-3 text-blue-100 text-sm">
-                  <li className="flex gap-3"><span className="font-bold text-white">1.</span> Faz login no painel SaaS</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">2.</span> Cadastra cotas via formulário ou planilha Excel</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">3.</span> Obtém o link White Label exclusivo</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">4.</span> Envia o link para seus clientes via WhatsApp/email</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">5.</span> Acompanha comissões em tempo real</li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">1.</span> <span>Faz login no painel SaaS</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">2.</span> <span>Cadastra cotas via formulário ou planilha Excel</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">3.</span> <span>Obtém o link White Label exclusivo</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">4.</span> <span>Envia o link para seus clientes via WhatsApp/email</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">5.</span> <span>Acompanha comissões em tempo real</span></li>
                 </ol>
+                <div className="mt-6 flex items-center gap-2 text-blue-200 text-sm font-semibold group-hover:text-white transition-colors">
+                  Criar minha vitrine <ArrowRight className="w-4 h-4" />
+                </div>
               </div>
-            </div>
+            </Link>
 
             {/* Buyer flow */}
-            <div className="relative">
-              <div className="bg-green-700 text-white rounded-2xl p-8">
-                <div className="w-10 h-10 bg-green-600 rounded-xl flex items-center justify-center mb-4">
+            <Link href="/consorcio-elite" className="group">
+              <div className="bg-green-700 text-white rounded-2xl p-8 h-full hover:bg-green-600 transition-colors">
+                <div className="w-10 h-10 bg-green-600 group-hover:bg-green-500 rounded-xl flex items-center justify-center mb-4">
                   <TrendingUp className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold mb-4">O Comprador (B2C)</h3>
                 <ol className="space-y-3 text-green-100 text-sm">
-                  <li className="flex gap-3"><span className="font-bold text-white">1.</span> Acessa o link da corretora</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">2.</span> Visualiza cotas com desconto e rentabilidade</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">3.</span> Clica em comprar com garantia</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">4.</span> Paga via PIX — dinheiro vai para Escrow</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">5.</span> Recebe transferência após admin confirmar</li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">1.</span> <span>Acessa o link da corretora</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">2.</span> <span>Visualiza cotas com desconto e rentabilidade</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">3.</span> <span>Clica em comprar com garantia</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">4.</span> <span>Paga via PIX — dinheiro vai para Escrow</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">5.</span> <span>Recebe transferência após admin confirmar</span></li>
                 </ol>
+                <div className="mt-6 flex items-center gap-2 text-green-200 text-sm font-semibold group-hover:text-white transition-colors">
+                  Ver vitrine exemplo <ArrowRight className="w-4 h-4" />
+                </div>
               </div>
-            </div>
+            </Link>
 
             {/* Seller flow */}
-            <div className="relative">
-              <div className="bg-orange-600 text-white rounded-2xl p-8">
-                <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center mb-4">
+            <Link href="/credito-consorcio" className="group">
+              <div className="bg-orange-600 text-white rounded-2xl p-8 h-full hover:bg-orange-500 transition-colors">
+                <div className="w-10 h-10 bg-orange-500 group-hover:bg-orange-400 rounded-xl flex items-center justify-center mb-4">
                   <Zap className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold mb-4">O Vendedor Urgente</h3>
                 <ol className="space-y-3 text-orange-100 text-sm">
-                  <li className="flex gap-3"><span className="font-bold text-white">1.</span> Acessa "Precisa de dinheiro hoje?"</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">2.</span> Informa valor pago no consórcio</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">3.</span> Escolhe: vender com desconto OU crédito com garantia</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">4.</span> Lead vai para back-office para aprovação</li>
-                  <li className="flex gap-3"><span className="font-bold text-white">5.</span> Recebe PIX em até 4 horas</li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">1.</span> <span>Acessa &ldquo;Precisa de dinheiro hoje?&rdquo;</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">2.</span> <span>Informa valor pago no consórcio</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">3.</span> <span>Escolhe: vender com desconto OU crédito com garantia</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">4.</span> <span>Lead vai para back-office para aprovação</span></li>
+                  <li className="flex gap-3"><span className="font-bold text-white shrink-0">5.</span> <span>Recebe PIX em até 4 horas</span></li>
                 </ol>
+                <div className="mt-6 flex items-center gap-2 text-orange-200 text-sm font-semibold group-hover:text-white transition-colors">
+                  Simular crédito <ArrowRight className="w-4 h-4" />
+                </div>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -350,7 +381,7 @@ export default function HomePage() {
                   ))}
                 </ul>
                 <Link
-                  href="/broker/dashboard"
+                  href="/parceiro"
                   className={`block w-full text-center font-bold py-3 rounded-xl transition-colors ${
                     plan.highlight
                       ? 'bg-white text-blue-900 hover:bg-blue-50'
@@ -405,16 +436,22 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/broker/dashboard"
+              href="/parceiro"
               className="bg-white text-blue-900 font-black text-lg px-8 py-4 rounded-2xl hover:bg-blue-50 transition-all"
             >
-              Acessar Dashboard
+              Criar Minha Vitrine
             </Link>
             <Link
-              href="/admin/radar"
-              className="border border-blue-500 text-white font-bold text-lg px-8 py-4 rounded-2xl hover:bg-blue-900 transition-all"
+              href="/captura"
+              className="border-2 border-blue-400 text-white font-bold text-lg px-8 py-4 rounded-2xl hover:bg-blue-900 transition-all"
             >
-              Ver Radar FIDC
+              Enviar Cota Cancelada
+            </Link>
+            <Link
+              href="/admin"
+              className="border border-blue-600 text-blue-200 font-bold text-lg px-8 py-4 rounded-2xl hover:bg-blue-900 transition-all"
+            >
+              Admin Master
             </Link>
           </div>
         </div>
@@ -422,20 +459,50 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="bg-gray-900 text-gray-400 py-12">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4 text-white" />
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h5 className="font-bold text-white text-sm mb-3">Plataforma</h5>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/parceiro" className="hover:text-white transition-colors">Ser Parceiro</Link></li>
+                <li><Link href="/broker/dashboard" className="hover:text-white transition-colors">Dashboard Corretora</Link></li>
+                <li><Link href="/consorcio-elite" className="hover:text-white transition-colors">Vitrine (Demo)</Link></li>
+              </ul>
             </div>
-            <span className="font-black text-white">Consórcio<span className="text-blue-400">PRO</span></span>
+            <div>
+              <h5 className="font-bold text-white text-sm mb-3">Para Vendedores</h5>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/captura" className="hover:text-white transition-colors">Vender Cota Cancelada</Link></li>
+                <li><Link href="/credito-consorcio" className="hover:text-white transition-colors">Crédito com Garantia</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-bold text-white text-sm mb-3">Admin</h5>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/admin" className="hover:text-white transition-colors">Dashboard Global</Link></li>
+                <li><Link href="/admin/radar" className="hover:text-white transition-colors">Radar FIDC</Link></li>
+                <li><Link href="/admin/escrow" className="hover:text-white transition-colors">Painel de Escrow</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-bold text-white text-sm mb-3">Legal</h5>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-white transition-colors">Termos de Uso</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Privacidade</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Contato</a></li>
+              </ul>
+            </div>
           </div>
-          <p className="text-sm text-center">
-            © 2025 ConsórcioPRO. Todos os direitos reservados. Plataforma MaaS para mercado secundário de consórcios.
-          </p>
-          <div className="flex gap-6 text-sm">
-            <a href="#" className="hover:text-white transition-colors">Termos de Uso</a>
-            <a href="#" className="hover:text-white transition-colors">Privacidade</a>
-            <a href="#" className="hover:text-white transition-colors">Contato</a>
+          <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-black text-white">COTA <span className="text-blue-400">SEGURA</span></span>
+            </div>
+            <p className="text-sm text-center text-gray-500">
+              © 2025 Cota Segura — Powered by TollFid INFRA. Todos os direitos reservados.
+            </p>
           </div>
         </div>
       </footer>
